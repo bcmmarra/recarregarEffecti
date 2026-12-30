@@ -1,3 +1,4 @@
+from builtins import print
 import time
 from selenium import webdriver
 from selenium.webdriver.chrome.service import Service 
@@ -40,16 +41,15 @@ try:
     print("-> Configuração de opções: Solicitações de notificação desabilitadas.")
     # -------------------------------------------------------------------------
     
-    # 3. Inicializar o navegador. Removendo maximize_window() para manter o tamanho
-    # definido pelo usuário.
+    # 3. Inicializar o navegador.
     driver = webdriver.Chrome(service=servico, options=chrome_options)
-    # driver.maximize_window() # Removido para manter o tamanho definido pelo usuário
+    # driver.maximize_window() # Se quiser maximizar a tela descomentar essa linha caso contrario vai manter o tamanho definido
     
     # 4. Abrir a URL de login
     driver.get(SITE_LOGIN) 
     print(f"Página de login aberta: {SITE_LOGIN}")
 
-    # 5. Inserir Credenciais e Fazer Login
+    # 5. Fazer Login
     print("Tentando realizar o login...")
     
     time.sleep(3) 
@@ -103,8 +103,7 @@ try:
         finalizar_button.click()
         print("-> Botão 'Finalizar' encontrado e clicado com sucesso.")
         # Pausa para o processamento do clique
-        time.sleep(3)
-        
+        time.sleep(3)      
     except:
         # Se o botão não for encontrado ou não estiver visível após o timeout, o script segue em frente.
         print("-> Botão 'Finalizar' não encontrado ou não está visível. Prosseguindo.")
@@ -119,8 +118,7 @@ try:
         ocultar_licitacoes.click()
         print("-> Botão 'Ocultar Licitações' encontrado e clicado com sucesso.")
         # Pausa para o processamento do clique
-        time.sleep(3)
-        
+        time.sleep(3)        
     except:
         # Se o botão não for encontrado ou não estiver visível após o timeout, o script segue em frente.
         print("-> Licitações já estão  Ocultas. Prosseguindo.")
@@ -132,7 +130,7 @@ except Exception as e:
     sys.exit(1)
 
 # --- LOOP PRINCIPAL DE RECARGA E MAXIMIZAÇÃO ---
-print("\nIniciando o loop de recarga (sem maximização ou foco). Pressione Ctrl+C para parar.")
+print("\nIniciando o loop de recarga. Pressione Ctrl+C para parar.")
 
 while True:
     try:
